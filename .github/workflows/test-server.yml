@@ -17,5 +17,14 @@ jobs:
           python-version: '3.12'
       - run: pip install -r server/requirements.txt httpx
       - run: python -m unittest discover -s server/tests -v
-      - run: docker compose --env-file .env.example config
-      - run: docker build -t wane-finance-test server
+      - name: Prepare CI-only environment
+        run: cp .env.example .env
+      - name: Validate Compose
+        run: docker compose config --quiet
+      - name: Build and start server
+        run: docker compose up -d --build --wait --wait-timeout 90
+      - name: Verify running health endpoint
+        run: curl --fail --silent --show-error http://127.0.0.1:8788/healthz
+      - name: Stop test containers
+        if: always()
+        run: docker compose down -v
