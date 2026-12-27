@@ -2,7 +2,7 @@
 
 개인 아이폰용 자동 카드 가계부. App Store에 등록하지 않으며, 기존 알림 백업 단축어와 연동합니다. iPhone 16 Pro의 다이내믹 아일랜드 및 잠금 화면에서 최근 결제와 누적 지출을 표시합니다.
 
-**현재 상태:** 서버/API 소스 및 로컬 테스트 검증 완료. iOS 앱과 Widget Extension 소스, macOS CI 빌드 스크립트 포함. 이 Linux 작업 환경에서 Xcode 빌드, 실기기 설치, SideStore 무료 서명 또는 정확한 5분 뒤 Live Activity 종료는 검증하지 못했습니다. 이 ZIP은 서명된 IPA가 아닙니다.
+**현재 상태 (2026-12-27):** GitHub Actions의 [서버 테스트 및 Docker 구동 검증](https://github.com/wane442/finance/actions/runs/52088246470)와 [iOS 앱·Widget Extension 빌드](https://github.com/wane442/finance/actions/runs/52088394552)를 통과했습니다. Actions 아티팩트 WaneFinance-ipa에는 서명되지 않은 IPA와 SHA-256 체크섬이 들어 있습니다. SideStore에서 개인 서명 후 설치해야 합니다. Xcode의 Siri 학습 데이터 생성 과정에 비치명적 오류가 있었으므로 단축어 동작, 잠금 상태 Live Activity 및 무료 서명 갱신은 실기기에서 검증해야 합니다.
 
 ## 1. 구조
 
@@ -79,4 +79,4 @@ scripts/                서버 설치, IPA 빌드/수신, 백업 재처리, DB �
 docs/                   단축어/설치/검증 안내
 ```
 
-검증: `python -m unittest discover -s server/tests -v`. 개발환경에서는 먼저 `pip install -r server/requirements.txt httpx`가 필요합니다. 실제 Docker daemon, macOS SDK, iPhone 및 사용자 서버 접속 권한 없음으로 배포하지 않았습니다.
+검증: `python -m unittest discover -s server/tests -v`. 개발환경에서는 먼저 `pip install -r server/requirements.txt httpx`가 필요합니다. GitHub 호스팅 러너에서 Docker 빌드·구동 및 Xcode 빌드를 확인했습니다. 사용자 Proxmox 서버나 iPhone에는 아직 배포하지 않았습니다.

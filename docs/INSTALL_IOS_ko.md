@@ -10,7 +10,7 @@
 
 ## A. 최초 빌드 (PC 연결 전)
 
-1. GitHub에 개인 비공개 저장소(예: wane-finance)를 만들고 ZIP 내부 WaneFinance 폴더의 모든 파일(숨김 .github 포함)을 올립니다. .env, 실제 데이터, IPA, 개인 인증자료는 .gitignore를 따릅니다. 이 저장소는 아직 대화에서 실제로 생성하지 않았습니다.
+1. 비공개 저장소 [wane442/finance](https://github.com/wane442/finance)에 소스를 등록했습니다. [최신 확인된 iOS 빌드](https://github.com/wane442/finance/actions/runs/52088394552)의 Artifacts → WaneFinance-ipa에서 ZIP을 내려받을 수 있습니다. .env, 실제 데이터, IPA, 개인 인증자료는 .gitignore를 따릅니다.
 2. Actions → "Server tests" 실행 결과를 확인하고 "iOS IPA" → Run workflow를 실행합니다. macOS-15 러너가 XcodeGen으로 프로젝트를 생성한 뒤 Xcode에서 iPhone용 앱 및 Widget Extension을 컴파일합니다. 경고/오류가 있으면 수정 후 재실행합니다.
 3. 성공한 작업의 artifact WaneFinance-ipa ZIP을 내려받아 압축을 풉니다. WaneFinance.ipa는 **서명되지 않은** IPA입니다. App Store 제출이나 Safari 직접 설치용이 아닙니다.
 4. Mac에서 직접 빌드하는 경우 `brew install xcodegen` → `bash scripts/build-ipa.sh`. 결과는 dist/에 생성됩니다.
@@ -49,7 +49,7 @@ SideStore 설치 방법과 iOS 버전별 이슈가 변할 수 있으므로 공�
 선택 2: Proxmox 서버에 GitHub CLI(gh)를 설치하고 최소 권한의 Actions 읽기 전용 fine-grained PAT로 인증합니다. 토큰은 서버에만 저장합니다.
 
 ```bash
-REPO=your-user/wane-finance DEST=/opt/wane-finance-ipa ./scripts/fetch-ipa.sh
+REPO=wane442/finance DEST=/opt/wane-finance-ipa ./scripts/fetch-ipa.sh
 sudo tailscale serve --bg --set-path=/ipa /opt/wane-finance-ipa
 tailscale serve status
 ```
