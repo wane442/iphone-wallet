@@ -62,3 +62,22 @@ struct StopSpendIntent: LiveActivityIntent {
         return .result()
     }
 }
+
+
+// Register discoverable app shortcuts in addition to the configurable actions.
+struct FinanceShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: ShowSpendIntent(),
+            phrases: ["Show spending in \(.applicationName)", "\(.applicationName) 결제 현황 표시"],
+            shortTitle: "결제 현황 표시",
+            systemImageName: "wallet.bifold"
+        )
+        AppShortcut(
+            intent: StopSpendIntent(),
+            phrases: ["Stop spending activity in \(.applicationName)", "\(.applicationName) 결제 현황 종료"],
+            shortTitle: "결제 현황 종료",
+            systemImageName: "stop.circle"
+        )
+    }
+}

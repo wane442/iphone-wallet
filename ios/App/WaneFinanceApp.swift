@@ -1,4 +1,5 @@
 import SwiftUI
+import AppIntents
 import Charts
 import UIKit
 
@@ -63,6 +64,7 @@ final class Ledger: ObservableObject {
 }
 @main
 struct WaneFinanceApp: App {
+    init() { FinanceShortcuts.updateAppShortcutParameters() }
     @StateObject private var ledger=Ledger()
     @Environment(\.scenePhase) private var phase
     var body:some Scene {
