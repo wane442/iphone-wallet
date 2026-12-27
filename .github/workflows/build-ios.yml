@@ -1,0 +1,23 @@
+name: iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios/**','scripts/build-ipa.sh','.github/workflows/build-ios.yml']
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodebuild -version
+      - run: bash scripts/build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WaneFinance-ipa
+          path: dist/
+          retention-days: 30
+          if-no-files-found: error

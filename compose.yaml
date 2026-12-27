@@ -1,0 +1,25 @@
+services:
+  api:
+    build: ./server
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      FINANCE_DB: /data/finance.db
+    ports:
+      - "127.0.0.1:8788:8788"
+    volumes:
+      - finance-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8788/healthz',timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  finance-data:

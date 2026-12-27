@@ -1,0 +1,9 @@
+.env
+*.db*
+*.ipa
+*.zip
+__pycache__/
+.venv/
+ios/*.xcodeproj/
+ios/DerivedData/
+dist/
